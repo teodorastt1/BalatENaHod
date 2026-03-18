@@ -1,0 +1,70 @@
+@model GameState
+@{
+    ViewData["Title"] = "Настройки";
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card card-game shadow-sm">
+            <div class="card-body p-4 p-lg-5">
+                <h1 class="h3 fw-bold mb-1">⚙️ Настройки</h1>
+                <p class="text-muted mb-4">Тези данни се ползват из играта (екрани/финал).</p>
+
+                <form asp-action="Settings" method="post" class="vstack gap-3">
+                    <div>
+                        <label class="form-label">Клас</label>
+                        <input class="form-control" name="ClassName" value="@Model.ClassName" />
+                    </div>
+
+                    <div>
+                        <label class="form-label">Класен</label>
+                        <input class="form-control" name="TeacherName" value="@Model.TeacherName" />
+                    </div>
+
+                    <div>
+                        <label class="form-label">Дата на бала</label>
+                        <input class="form-control" type="date" name="PromDate" value="@Model.PromDate.ToString("yyyy-MM-dd")" />
+                    </div>
+
+                    <div>
+                        <label class="form-label">Място</label>
+                        <input class="form-control" name="PromPlace" value="@Model.PromPlace" />
+                    </div>
+
+                    <div>
+                        <label class="form-label">Мото</label>
+                        <input class="form-control" name="Motto" value="@Model.Motto" />
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 pt-2">
+                        <button class="btn btn-primary btn-lg" type="submit">💾 Запази</button>
+                        <a class="btn btn-outline-secondary btn-lg" asp-action="Levels">← Назад</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card card-game shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-2">Забележка</h2>
+                <p class="small text-muted mb-0">
+                    Данните се пазят в <strong>Session</strong> (без база). Ако нулираш или затвориш браузъра,
+                    може да се изчистят.
+                </p>
+            </div>
+        </div>
+
+        <div class="card card-game shadow-sm mt-4">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-2">Ако искате по-яко</h2>
+                <ul class="small text-muted mb-0">
+                    <li>добавете страница „Гласуване за song list“</li>
+                    <li>добавете „Табло на класа“ с профили</li>
+                    <li>добавете „Нотификации“ като achievement-и</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

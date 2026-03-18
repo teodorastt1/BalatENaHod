@@ -1,0 +1,598 @@
+:root{
+  --bg: #061d14;              /* dark green */
+  --bg2: #0b2a1e;             /* pitch shade */
+  --panel: rgba(255,255,255,0.08);
+  --panel2: rgba(255,255,255,0.12);
+  --text: rgba(255,255,255,0.94);
+  --muted: rgba(255,255,255,0.72);
+
+  --accent: #1ed760;          /* neon green */
+  --accent2: #a3ff3b;         /* lime */
+  --danger: #ff3b3b;
+  --warn: #ffd24a;
+}
+
+html, body, body{ height:100%; }
+body{
+  background:
+    /* stadium lights */
+    radial-gradient(1200px 600px at 15% 10%, rgba(30,215,96,0.20), transparent 60%),
+    radial-gradient(900px 500px at 85% 18%, rgba(163,255,59,0.14), transparent 55%),
+    /* pitch stripes */
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,0.04) 0px,
+      rgba(255,255,255,0.04) 40px,
+      rgba(0,0,0,0.00) 40px,
+      rgba(0,0,0,0.00) 80px),
+    linear-gradient(180deg, var(--bg), var(--bg2) 45%, var(--bg) 100%);
+  color: var(--text);
+}
+
+.app-topbar{
+  background: rgba(0,0,0,0.35);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+}
+
+.brand{ color: var(--text); }
+.brand:hover{ color: #fff; }
+.pixel{ filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+
+.app-footer{
+  border-top: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.2);
+}
+
+.card-game{
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+}
+
+.card-level{
+  background: linear-gradient(180deg, var(--panel), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+}
+
+.card-danger{
+  background:
+    radial-gradient(900px 420px at 20% 0%, rgba(255,59,59,0.22), transparent 55%),
+    radial-gradient(900px 420px at 80% 10%, rgba(255,210,74,0.14), transparent 55%),
+    rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,59,59,0.28);
+  border-radius: 18px;
+}
+
+.badge-pixel{
+  background: linear-gradient(90deg, rgba(124,92,255,0.9), rgba(0,212,255,0.75));
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge-danger{
+  background: rgba(255,0,80,0.15);
+  border: 1px solid rgba(255,0,80,0.35);
+  color: #ffd2de;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 700;
+}
+
+.badge-locked{
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+
+.badge-unlocked{
+  background: rgba(0,255,170,0.12);
+  border: 1px solid rgba(0,255,170,0.28);
+  color: #ccffe8;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 700;
+}
+
+.toast-box{
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.terminal{
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 14px;
+}
+.terminal-line{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+
+.progress{ height: 12px; background: rgba(255,255,255,0.08); border-radius: 999px; }
+.progress-bar{ background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+.option{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+}
+.option:hover{ background: rgba(255,255,255,0.06); }
+.option input{ transform: scale(1.1); }
+.option-key{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: rgba(124,92,255,0.18);
+  border: 1px solid rgba(124,92,255,0.35);
+  font-weight: 800;
+}
+
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.gallery img{
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.card-invite{ border-radius: 18px; }
+.invite-hero{
+  background:
+    radial-gradient(900px 420px at 15% 0%, rgba(124,92,255,0.35), transparent 55%),
+    radial-gradient(900px 420px at 85% 10%, rgba(0,212,255,0.28), transparent 55%),
+    linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0.20));
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.invite-card{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 22px;
+}
+.invite-title{
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 14px;
+}
+.invite-details{
+  display: grid;
+  gap: 8px;
+}
+.invite-details span{ color: rgba(255,255,255,0.70); }
+
+.invite-sign{ color: rgba(255,255,255,0.85); }
+
+@media print{
+  header, footer, .btn{ display:none !important; }
+  body{ background: #fff; color: #111; }
+  .card-game, .invite-card{ border: 1px solid #ddd !important; background:#fff !important; }
+}
+
+/* =========================
+   Kahoot-style screen
+   ========================= */
+.kahoot-shell{
+  max-width: 980px;
+  margin: 0 auto;
+}
+.kahoot-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom: 14px;
+}
+.kahoot-meta{
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.kahoot-timer{
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.12);
+  overflow:hidden;
+}
+.kahoot-timer-bar{
+  height:100%;
+  width:100%;
+  background: linear-gradient(90deg, var(--warn), var(--accent2));
+}
+.kahoot-question{
+  margin-top: 14px;
+  margin-bottom: 16px;
+  padding: 18px 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  font-weight: 800;
+  font-size: clamp(1.05rem, 2.6vw, 1.55rem);
+  text-align: center;
+}
+.kahoot-grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 768px){
+  .kahoot-grid{ grid-template-columns: 1fr 1fr; }
+}
+.kahoot-answer{
+  text-align:left;
+  width:100%;
+  border-radius: 18px;
+  padding: 16px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: var(--text);
+  display:flex;
+  gap: 12px;
+  align-items:flex-start;
+  transition: transform 120ms ease, background 120ms ease;
+}
+.kahoot-answer:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.07);
+}
+.kahoot-answer:disabled{ opacity: 0.6; cursor:not-allowed; }
+.kahoot-key{
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(124,92,255,0.25);
+  border: 1px solid rgba(124,92,255,0.35);
+  font-weight: 900;
+}
+.kahoot-text{
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* =========================
+   Final screens
+   ========================= */
+.final-wrap{
+  min-height: calc(100vh - 160px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.final-card{
+  width: min(920px, 100%);
+  padding: 34px 22px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  text-align:center;
+}
+.final-badge{
+  display:inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(0,255,170,0.12);
+  border: 1px solid rgba(0,255,170,0.28);
+  color: #ccffe8;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.final-title{
+  margin-top: 16px;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+}
+.final-sub{
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.gooutside-screen{
+  min-height: calc(100vh - 120px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  gap: 10px;
+}
+.gooutside-text{
+  font-weight: 1000;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 6vw, 5.2rem);
+}
+.gooutside-sub{
+  color: rgba(255,255,255,0.65);
+  font-weight: 700;
+}
+
+
+/* =========================
+   Class photo collage (WOW)
+   ========================= */
+.kahoot-shell{
+  position: relative;
+  overflow: hidden;
+}
+
+.class-collage{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+.class-card{
+  position:absolute;
+  width: 180px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.25);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  opacity: 0.18;
+  filter: saturate(1.1) contrast(1.05);
+  transform: rotate(-6deg);
+}
+
+.class-card.card-1{ top: 22px; left: 18px; transform: rotate(-9deg); }
+.class-card.card-2{ top: 90px; right: 22px; transform: rotate(8deg); }
+.class-card.card-3{ bottom: 55px; left: 45px; transform: rotate(6deg); }
+.class-card.card-4{ bottom: 30px; right: 40px; transform: rotate(-7deg); }
+
+@media (max-width: 768px){
+  .class-card{ width: 140px; height: 95px; opacity: 0.14; }
+  .class-card.card-2{ top: 60px; }
+}
+
+.kahoot-top, .kahoot-question, .kahoot-form{
+  position: relative;
+  z-index: 2;
+}
+
+.final-wrap{
+  position: relative;
+  overflow:hidden;
+}
+.final-card{
+  position: relative;
+  z-index: 2;
+}
+
+.page-wrap{
+  position: relative;
+  overflow:hidden;
+}
+.page-wrap > *:not(.class-collage){
+  position: relative;
+  z-index: 2;
+}
+
+/* DANGER START SCREEN */
+.danger-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #5a0000, #1a0000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.danger-box {
+    text-align: center;
+    color: #fff;
+    background: rgba(0,0,0,0.45);
+    padding: 60px 80px;
+    border-radius: 20px;
+    border: 2px solid #ff3b3b;
+    box-shadow: 0 0 40px rgba(255,0,0,0.6);
+    animation: pulseDanger 1.5s infinite;
+}
+
+    .danger-box h1 {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        letter-spacing: 3px;
+    }
+
+    .danger-box p {
+        font-size: 1.4rem;
+        margin-bottom: 40px;
+    }
+
+.danger-btn {
+    display: inline-block;
+    font-size: 1.5rem;
+    padding: 16px 50px;
+    background: #ff3b3b;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 0 25px rgba(255,0,0,.7);
+}
+
+    .danger-btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 40px rgba(255,0,0,1);
+    }
+
+@keyframes pulseDanger {
+    0% {
+        box-shadow: 0 0 25px rgba(255,0,0,.6);
+    }
+
+    50% {
+        box-shadow: 0 0 45px rgba(255,0,0,1);
+    }
+
+    100% {
+        box-shadow: 0 0 25px rgba(255,0,0,.6);
+    }
+}
+.site-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: right;
+    opacity: .95;
+    white-space: nowrap;
+}
+/* Kahoot answer colors */
+.kahoot-answer {
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 18px;
+    padding: 22px 20px;
+    text-align: left;
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+    /* A – синьо */
+    .kahoot-answer[data-answer="A"] {
+        background: linear-gradient(135deg, #1e88e5, #1565c0);
+        box-shadow: 0 0 0 rgba(30,136,229,0);
+    }
+
+    /* B – червено */
+    .kahoot-answer[data-answer="B"] {
+        background: linear-gradient(135deg, #e53935, #b71c1c);
+        box-shadow: 0 0 0 rgba(229,57,53,0);
+    }
+
+    /* C – зелено */
+    .kahoot-answer[data-answer="C"] {
+        background: linear-gradient(135deg, #43a047, #1b5e20);
+        box-shadow: 0 0 0 rgba(67,160,71,0);
+    }
+
+    /* D – жълто */
+    .kahoot-answer[data-answer="D"] {
+        background: linear-gradient(135deg, #fbc02d, #f57f17);
+        box-shadow: 0 0 0 rgba(251,192,45,0);
+    }
+
+    /* Hover ефект */
+    .kahoot-answer:hover {
+        transform: translateY(-3px) scale(1.02);
+        filter: brightness(1.08);
+        box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    /* Избран отговор */
+    .kahoot-answer.selected {
+        outline: 3px solid rgba(255,255,255,.9);
+        box-shadow: 0 0 25px rgba(255,255,255,.6);
+    }
+.kahoot-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-right: 14px;
+    border-radius: 10px;
+    background: rgba(0,0,0,.25);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* ===== TOPBAR (HUD STYLE) ===== */
+
+.app-topbar {
+    background: linear-gradient(90deg, #0b2d1a, #0f3d2e);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.topbar-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 12px 0;
+    gap: 16px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-center {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #eafff2;
+    white-space: nowrap;
+}
+
+.topbar-right {
+    width: 1px; /* балансьор */
+}
+/* TOPBAR - always works (absolute centered title) */
+.app-topbar {
+    background: linear-gradient(90deg, #0b2d1a, #0f3d2e);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.topbar-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    min-height: 56px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2; /* над заглавието */
+}
+
+/* Център 100% независимо от бутоните */
+.topbar-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #eafff2;
+    white-space: nowrap;
+    z-index: 1;
+}
+.start-btn {
+    font-size: 28px;
+    padding: 20px 60px;
+    border-radius: 20px;
+}

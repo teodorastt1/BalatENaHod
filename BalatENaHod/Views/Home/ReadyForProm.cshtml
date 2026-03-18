@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Финал";
+    var state = ViewBag.State as GameState;
+}
+
+<div class="final-wrap">
+    <partial name="_ClassCollage" />
+    <div class="final-card">
+        <h1 class="final-title">Готови ли сте?</h1>
+
+        <div class="text-center mt-4">
+            <a class="btn btn-primary btn-lg px-5" asp-action="GoOutside">ДА!</a>
+        </div>
+</div>
+</div>

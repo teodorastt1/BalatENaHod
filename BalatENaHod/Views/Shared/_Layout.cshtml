@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Последното Ниво </title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="app-topbar">
+        <div class="container topbar-wrap">
+            <nav class="topbar-left">
+                <a class="btn btn-sm btn-outline-light" asp-controller="Home" asp-action="Levels">Нива</a>
+                <form asp-controller="Home" asp-action="Reset" method="post" class="d-inline">
+                    <button class="btn btn-sm btn-outline-warning" type="submit">Нулирай</button>
+                </form>
+            </nav>
+
+            <div class="topbar-title">Последното ниво</div>
+        </div>
+    </header>
+
+    <main class="container py-4">
+        @if (TempData["Toast"] is string toast)
+        {
+            <div class="toast-box shadow-sm">@toast</div>
+        }
+
+        @RenderBody()
+    </main>
+
+   
+
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

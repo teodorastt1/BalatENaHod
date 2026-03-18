@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Старт";
+    var state = ViewBag.State as GameState;
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card card-game shadow-sm overflow-hidden">
+            <div class="card-body p-4 p-lg-5">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="badge badge-pixel">PRESS START</div>
+                    <div class="text-muted">@DateTime.Now.ToString("dd.MM.yyyy")</div>
+                </div>
+
+                <h1 class="display-6 fw-bold mb-2">„Балът е на ход!“</h1>
+                <p class="lead text-muted mb-4">
+                    Game-mode покана за класния — с нива, точки и финален unlock.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary btn-lg">🎯 Стартирай играта</a>
+                    <a class="btn btn-outline-secondary btn-lg" asp-action="Levels">📊 Виж нива</a>
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="small text-muted">
+                    <div><strong>Точки:</strong> @state?.Points</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="card card-game shadow-sm mt-4">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-2">Бърза настройка</h2>
+                <p class="small text-muted mb-3">Влез в „Настройки“ и попълни: клас, класен, дата, място.</p>
+                <a class="btn btn-outline-light" asp-action="Settings">⚙️ Настройки</a>
+            </div>
+        </div>
+    </div>
+

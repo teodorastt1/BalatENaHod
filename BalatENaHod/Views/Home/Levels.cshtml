@@ -1,0 +1,75 @@
+@model List<LevelVm>
+@{
+    ViewData["Title"] = "Нива";
+    var state = ViewBag.State as GameState;
+
+    int max = 3;
+    int unlocked = state?.MaxUnlockedLevel ?? 0;
+    int percent = (int)Math.Round((unlocked / (double)max) * 100);
+}
+
+<div class="page-wrap">
+    <partial name="_ClassCollage" />
+
+ 
+
+<div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-3">
+    <div>
+        <h1 class="h3 fw-bold mb-1">📊 Прогрес</h1>
+        <div class="text-muted">Точки: <strong>@(state?.Points ?? 0)</strong> • Отключено: <strong>@unlocked</strong>/3</div>
+    </div>
+
+    <div class="d-flex gap-2"></div>
+</div>
+
+<div class="card card-game shadow-sm mb-4">
+    <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+            <div class="fw-bold">Прогрес бар</div>
+            <div class="small text-muted">@percent%</div>
+        </div>
+        <div class="progress mt-2" role="progressbar" aria-valuenow="@percent" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width:@percent%"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    @foreach (var l in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card card-level shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="h5 fw-bold mb-1">@l.Title</h2>
+                        @if (!l.IsUnlocked)
+                        {
+                            <span class="badge badge-locked">🔒 Заключено</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-unlocked">🔓 Отключено</span>
+                        }
+                    </div>
+
+                    <p class="text-muted mb-3">@l.Description</p>
+
+                    <div class="small text-muted mb-3">Награда: <strong>@l.RequiredPoints</strong> точки</div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (l.IsUnlocked)
+                        {
+                            <a class="btn btn-primary" asp-action="Level" asp-route-id="@l.Level">▶ Играй</a>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary" disabled>▶ Играй</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+</div>

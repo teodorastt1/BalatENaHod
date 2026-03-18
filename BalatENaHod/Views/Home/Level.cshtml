@@ -1,0 +1,65 @@
+@model QuizVm
+@{
+    ViewData["Title"] = $"Ниво {Model.Level}";
+    var state = ViewBag.State as GameState;
+    var qNo = Model.QuestionIndex + 1;
+}
+
+<div class="kahoot-shell">
+    <partial name="_ClassCollage" />
+    <div class="kahoot-top">
+        <div class="badge badge-pixel">LEVEL @Model.Level</div>
+        <div class="kahoot-meta">
+            <span>Въпрос <strong>@qNo</strong>/<strong>@Model.TotalQuestions</strong></span>
+            <span class="mx-2">•</span>
+            <span>Точки: <strong>@(state?.Points ?? 0)</strong></span>
+        </div>
+    </div>
+
+    <div class="kahoot-timer" data-seconds="@Model.Seconds">
+        <div class="kahoot-timer-bar"></div>
+        <div class="kahoot-seconds" aria-label="Оставащи секунди"></div>
+    </div>
+
+    <div class="kahoot-question">@Model.Question</div>
+    @if ((Model.Question ?? "").Contains("В кой месец е роден"))
+    {
+        <div class="text-center my-3">
+            <img src="/images/klasen.jpeg" style="max-height:320px;border-radius:18px;" />
+        </div>
+    }
+
+    @if ((Model.Question ?? "").Contains("Къде е направена"))
+    {
+        <div class="text-center my-3">
+            <img src="/images/pchelina.jpeg" style="max-height:320px;border-radius:18px;" />
+        </div>
+    }
+
+    <form id="kahootForm" asp-action="Level" method="post" class="kahoot-form">
+        <input type="hidden" name="Level" value="@Model.Level" />
+        <input type="hidden" name="QuestionIndex" value="@Model.QuestionIndex" />
+        <input type="hidden" name="TotalQuestions" value="@Model.TotalQuestions" />
+
+        <div class="kahoot-grid">
+            @foreach (var opt in Model.Options)
+            {
+                <button type="button" class="kahoot-answer" data-answer="@opt.Key">
+                    <span class="kahoot-key">@opt.Key</span>
+                    <span class="kahoot-text">@opt.Text</span>
+                </button>
+            }
+        </div>
+
+        <input type="hidden" id="Answer" name="Answer" value="" />
+        <div class="text-danger small mt-2">@Html.ValidationMessageFor(m => m.Answer)</div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4 justify-content-center">
+            <a class="btn btn-outline-secondary btn-lg" asp-action="Levels">← Назад</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
